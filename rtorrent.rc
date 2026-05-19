@@ -30,4 +30,4 @@ protocol.pex.set = yes
 protocol.encryption.set = allow_incoming,try_outgoing,enable_retry
 
 # XMLRPC / SCGI socket for web UIs (e.g. Flood, ruTorrent)
-network.scgi.open_local = /tmp/rtorrent.sock
+network.scgi.open_port = 0.0.0.0:8080

@@ -35,6 +35,12 @@ services:
 volumes:
   session:
   downloads:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: /mnt/downloads
+
 
 networks:
   torrent:

@@ -1,33 +1,23 @@
-# rtorrent configuration
-
-# Session directory (persists torrent state across restarts)
 session.path.set = /session
-
-# Default download directory
 directory.default.set = /downloads
 
-# Network settings
 network.port_range.set = 6881-6881
 network.port_random.set = no
 
-# Limits (0 = unlimited)
 throttle.max_uploads.set = 0
 throttle.max_downloads.set = 0
 throttle.global_up.max_rate.set_kb = 0
 throttle.global_down.max_rate.set_kb = 0
 
-# Peer settings
 trackers.numwant.set = 80
 network.max_open_files.set = 600
 network.max_open_sockets.set = 300
 
-# DHT
 dht.mode.set = auto
 dht.port.set = 6881
 protocol.pex.set = yes
 
-# Encryption
 protocol.encryption.set = allow_incoming,try_outgoing,enable_retry
 
-# SCGI unix socket for lighttpd proxy
-network.scgi.open_local = /tmp/rtorrent.sock
+# SCGI over TCP — ruTorrent connects here directly via fsockopen()
+network.scgi.open_port = 0.0.0.0:8080

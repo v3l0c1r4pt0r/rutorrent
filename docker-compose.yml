@@ -6,10 +6,9 @@ services:
     container_name: rtorrent
     restart: unless-stopped
     ports:
-      - "6881:6881"          # BitTorrent TCP
-      - "6881:6881/udp"      # BitTorrent UDP / DHT
-      # Port 8080 (XMLRPC) is intentionally NOT exposed to the host —
-      # ruTorrent reaches it over the internal network only.
+      - "6881:6881"
+      - "6881:6881/udp"
+      # 8080 is NOT exposed to host — internal network only
     volumes:
       - session:/session
       - downloads:/downloads
@@ -22,14 +21,12 @@ services:
     container_name: rutorrent
     restart: unless-stopped
     ports:
-      - "8888:80"            # ruTorrent web UI → http://localhost:8888
+      - "8888:80"
     environment:
-      RTORRENT_HOST: rtorrent   # Docker service name resolves automatically
+      RTORRENT_HOST: rtorrent
       RTORRENT_PORT: "8080"
-      RTORRENT_USER: admin
-      RTORRENT_PASS: changeme   # Must match rtorrent/rtorrent.users
     volumes:
-      - downloads:/downloads:ro  # Read-only view of downloads in the UI
+      - downloads:/downloads:ro
     depends_on:
       - rtorrent
     networks:

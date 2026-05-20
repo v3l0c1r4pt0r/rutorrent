@@ -10,7 +10,7 @@ directory.default.set = /downloads
 network.port_range.set = 6881-6881
 network.port_random.set = no
 
-# Limits
+# Limits (0 = unlimited)
 throttle.max_uploads.set = 0
 throttle.max_downloads.set = 0
 throttle.global_up.max_rate.set_kb = 0
@@ -29,5 +29,5 @@ protocol.pex.set = yes
 # Encryption
 protocol.encryption.set = allow_incoming,try_outgoing,enable_retry
 
-# XMLRPC / SCGI socket for web UIs (e.g. Flood, ruTorrent)
-network.scgi.open_port = 0.0.0.0:8080
+# SCGI unix socket for lighttpd proxy
+network.scgi.open_local = /tmp/rtorrent.sock
